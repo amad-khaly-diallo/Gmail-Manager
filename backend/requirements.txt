@@ -1,0 +1,10 @@
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+claude-agent-sdk==0.2.190
+google-auth-oauthlib==1.5.0
+google-api-python-client==2.203.0
+supabase==2.34.1
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+pytest==9.2.0
+httpx==0.28.1
