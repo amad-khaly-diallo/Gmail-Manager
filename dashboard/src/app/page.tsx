@@ -85,7 +85,7 @@ async function Journal() {
   await connection();
   const passages = await passagesRecents();
   if (passages.length === 0) {
-    return <p className="text-zinc-500">Aucun passage pour l’instant. Lance `python lancer.py` dans le backend.</p>;
+    return <p className="text-zinc-500">Aucun passage pour l’instant. Lance `uv run lancer.py` dans le backend.</p>;
   }
   const actions = await actionsDesPassages(passages.map((p) => p.id));
   return (

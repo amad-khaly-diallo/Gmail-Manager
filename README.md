@@ -15,6 +15,7 @@ backend/
   lancer.py         lance un passage à la main
   essai_gmail.py    essaie les fonctions Gmail sur la vraie boîte
   tests/
+  pyproject.toml    dépendances (uv), uv.lock les fige
 dashboard/          Next.js
 supabase/migrations tables passages et journal
 ```
@@ -24,15 +25,14 @@ supabase/migrations tables passages et journal
 1. **Google Cloud** : activer l'API Gmail, créer un identifiant OAuth « Application de bureau »,
    enregistrer le fichier sous `backend/credentials.json`.
 2. **Supabase** : exécuter le SQL de `supabase/migrations/`.
-3. **Backend** :
+3. **Backend** (avec [uv](https://docs.astral.sh/uv/)) :
    ```bash
    cd backend
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -r requirements.txt
+   uv sync                   # crée .venv et installe tout (uv.lock)
    cp .env.example .env      # puis remplir
-   python connexion.py
-   uvicorn app.main:app --reload
-   pytest
+   uv run connexion.py
+   uv run uvicorn app.main:app --reload
+   uv run pytest
    ```
 4. **Dashboard** :
    ```bash

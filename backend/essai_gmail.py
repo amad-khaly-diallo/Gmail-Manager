@@ -1,8 +1,8 @@
 """Essaie tes fonctions Gmail sur ta vraie boîte, sans l'agent.
 
-    python essai_gmail.py lister                    # lecture seule
-    python essai_gmail.py libeller <message_id> Pub
-    python essai_gmail.py brouillon <message_id> "Merci, je regarde ça."
+    uv run essai_gmail.py lister                    # lecture seule
+    uv run essai_gmail.py libeller <message_id> Pub
+    uv run essai_gmail.py brouillon <message_id> "Merci, je regarde ça."
 """
 
 import argparse

@@ -1,6 +1,6 @@
 """Hooks : du code qui s'exécute avant (PreToolUse) ou après (PostToolUse) chaque appel d'outil.
 
-Pour vérifier : `pytest tests/test_hooks.py`
+Pour vérifier : `uv run pytest tests/test_hooks.py`
 Doc : page « Hooks » du Claude Agent SDK (Python).
 
 Signature imposée par le SDK, pour les deux hooks :

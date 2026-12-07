@@ -3,8 +3,8 @@
 Ces fonctions sont synchrones (la librairie Google l'est). Les outils de l'agent
 les appelleront avec `await asyncio.to_thread(...)`.
 
-Pour essayer sur ta vraie boîte : `python essai_gmail.py lister`
-Pour vérifier avec les tests :    `pytest tests/test_gmail_client.py`
+Pour essayer sur ta vraie boîte : `uv run essai_gmail.py lister`
+Pour vérifier avec les tests :    `uv run pytest tests/test_gmail_client.py`
 
 Doc de l'API : https://developers.google.com/workspace/gmail/api/reference/rest
 Toutes les requêtes suivent le même schéma :
@@ -24,7 +24,7 @@ MAX_MAILS = 20
 def service_gmail():
     """Déjà écrit : renvoie un client Gmail authentifié avec token.json."""
     if not TOKEN_PATH.exists():
-        raise RuntimeError("token.json absent : lance `python connexion.py`")
+        raise RuntimeError("token.json absent : lance `uv run connexion.py`")
     creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
     if not creds.valid:
         creds.refresh(Request())

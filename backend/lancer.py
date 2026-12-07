@@ -1,4 +1,4 @@
-"""Lance un passage à la main, sans n8n ni serveur : `python lancer.py`."""
+"""Lance un passage à la main, sans n8n ni serveur : `uv run lancer.py`."""
 
 import asyncio
 

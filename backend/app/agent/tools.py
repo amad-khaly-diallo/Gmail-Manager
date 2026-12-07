@@ -1,6 +1,6 @@
 """Les trois seuls outils de l'agent. Aucun ne sait envoyer un mail.
 
-Pour vérifier : `pytest tests/test_outils.py`
+Pour vérifier : `uv run pytest tests/test_outils.py`
 
 RÈGLES COMMUNES AUX TROIS OUTILS
 
