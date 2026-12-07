@@ -3,7 +3,7 @@ import secrets
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
 
-from app.agent.runner import lancer_passage
+from app.agent.runner import PassageDejaEnCours, lancer_passage
 from app.config import BACKEND_DIR, get_settings
 
 # Le SDK lit ANTHROPIC_API_KEY dans l'environnement
@@ -26,7 +26,7 @@ def health() -> dict[str, str]:
 
 @app.post("/agent", dependencies=[Depends(verifier_secret)])
 async def agent() -> dict[str, str]:
-    # TODO : retrouver la date du dernier passage
-    # TODO : empêcher deux passages simultanés
-    resume = await lancer_passage(dernier_passage="")
-    return {"resume": resume}
+    try:
+        return await lancer_passage()
+    except PassageDejaEnCours:
+        raise HTTPException(status_code=409, detail="Un passage est déjà en cours")

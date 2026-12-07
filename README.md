@@ -8,13 +8,15 @@ Détails : [cahier-de-charge.md](cahier-de-charge.md).
 ```
 backend/
   app/main.py       POST /agent (protégé par secret), GET /health
-  app/agent/        prompt, outils MCP, hooks, lancement
+  app/agent/        prompt, outils MCP, hooks, état et lancement d'un passage
   app/gmail/        appels à l'API Gmail
-  app/db/           client Supabase
+  app/db/           Supabase : passages et journal
   connexion.py      autorisation OAuth, crée token.json
+  lancer.py         lance un passage à la main
+  essai_gmail.py    essaie les fonctions Gmail sur la vraie boîte
   tests/
 dashboard/          Next.js
-supabase/migrations table journal
+supabase/migrations tables passages et journal
 ```
 
 ## Installation
@@ -47,11 +49,6 @@ Le dashboard n'a pas d'authentification : le garder en local tant qu'il n'y en a
 `POST /agent` toutes les heures avec le header `X-Agent-Secret`.
 Un n8n en ligne a besoin d'un tunnel (ngrok, Cloudflare Tunnel) pour joindre localhost.
 
-## Reste à faire
+## Avancement
 
-- [ ] `app/gmail/client.py` : lire, libeller, créer un brouillon
-- [ ] `app/agent/tools.py` : les trois outils (échapper expéditeur, objet et extrait dans les balises `<mail>`)
-- [ ] `app/agent/hooks.py` : vérification du brouillon et journal
-- [ ] `passage_id`, remise à zéro de `ids_lus`, date du dernier passage, verrou contre deux passages simultanés
-- [ ] Page journal dans le dashboard
-- [ ] Test avec un mail piège
+Voir [PLAN.md](PLAN.md).
