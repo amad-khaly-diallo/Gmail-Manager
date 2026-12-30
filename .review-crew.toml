@@ -1,0 +1,4 @@
+# Réglages de review-crew pour ce dépôt
+budget_usd = 0.30
+# Tableau de bord TypeScript : hors du périmètre de la relecture
+ignore = ["dashboard"]
