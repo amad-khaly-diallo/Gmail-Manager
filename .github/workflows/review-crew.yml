@@ -16,12 +16,13 @@ jobs:
     # Les pull requests venant d'un fork n'ont pas accès à la clé
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
           persist-credentials: false
-      # Épinglé sur un commit : un push sur main de review_crew ne peut pas lire la clé
+      # Épinglé sur un commit relu : du code ajouté plus tard à review_crew ne tourne pas avec la clé
       - uses: amad-khaly-diallo/review_crew@e690bcb272fe15e301d52891067d9bc465f36581
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
