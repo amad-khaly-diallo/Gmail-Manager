@@ -1,0 +1,4 @@
+# Réglages de review-crew pour ce dépôt
+budget_usd = 0.30
+# Le tableau de bord est en TypeScript : review-crew ne relit que du Python
+ignore = ["dashboard"]

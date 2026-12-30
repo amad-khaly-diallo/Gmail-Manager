@@ -1,0 +1,20 @@
+name: review-crew
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    # Les pull requests venant d'un fork n'ont pas accès à la clé
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: amad-khaly-diallo/review_crew@main
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
