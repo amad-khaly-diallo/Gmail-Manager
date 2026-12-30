@@ -22,6 +22,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # Épinglé sur un commit : un push sur main de review_crew ne peut pas lire la clé
-      - uses: amad-khaly-diallo/review_crew@4515945c362d34b0dcf0a89a5ea6448e4c2784bb
+      - uses: amad-khaly-diallo/review_crew@e690bcb272fe15e301d52891067d9bc465f36581
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
